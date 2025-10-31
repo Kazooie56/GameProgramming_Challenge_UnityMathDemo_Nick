@@ -32,8 +32,8 @@ public class DropTable : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Space))                                                // If you press space 
         {
-            int chestIndex = GetChestOdds(chestWeights);                                    // the chest you get is equal to the chest calculated from ChestOdds
-            string chosenChest = chestNames[chestIndex];                                    // 
+            int chestIndex = GetChestOdds(chestWeights);                                    // read the GetChestOdds and you'll have the answer to what our chestIndex is
+            string chosenChest = chestNames[chestIndex];                                    // chestIndex is the name of the chest type we got now.
             string chosenLoot = GetPrizeFromChest(chestIndex);
 
             Debug.Log($"You opened a {chosenChest} Chest and got a {chosenLoot} item!");
@@ -48,18 +48,18 @@ public class DropTable : MonoBehaviour
 
         for (int i = 0; i < weights.Count; i++)     // check the number we pulled.
         {
-            if (random < weights[i])                // if your number is less than 50, the first weight, then it ends with that. Since we're 
+            if (random < weights[i])                // if your number is less than 50, the first weight, then it ends with that and i is 0.
                 return i;                           // we try the next weight, repeat until we reach the end or random pulls a number small enough to count
             random -= weights[i];                   // then we subtract our random answer and that first chest option from the rotation for this calculation.
         }
-        return 0;
+        return 0;                                   // this is if something goes wrong somehow but I believe it either has a 1/1000 chance of happening or my code just works
     }
 
     string GetPrizeFromChest(int chestIndex)
     {
         switch (chestIndex)
         {
-            case 0: return woodLoot[GetChestOdds(woodWeights)];
+            case 0: return woodLoot[GetChestOdds(woodWeights)];         // literally just checks what our number was, where case 0 represents the wood chest odds from the above method
             case 1: return bronzeLoot[GetChestOdds(bronzeWeights)];
             case 2: return silverLoot[GetChestOdds(silverWeights)];
             case 3: return goldLoot[GetChestOdds(goldWeights)];
